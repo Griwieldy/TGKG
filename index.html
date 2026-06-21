@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicole Vlog | Неформальный стиль</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&family=Rubik+Mono+One&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 28%),
+                  linear-gradient(180deg, #101010 0%, #020202 100%);
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      font-family: 'Rubik Mono One', sans-serif;
+    }
+    :root {
+      --bg: #050505;
+      --primary: #f4f4f4;
+      --secondary: #c1c1c1;
+      --accent: #ffffff;
+      --text: #f7f7f7;
+      --muted: #8f8f8f;
+      --shadow: 0 24px 90px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: #050505;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255,255,255,0.04) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100px 100px, 100% 120px, 120px 100%;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -14%;
+      left: 10%;
+      width: 980px;
+      height: 980px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 48%),
+                  repeating-linear-gradient(135deg, transparent 0, transparent 24px, rgba(255,255,255,0.05) 24px, rgba(255,255,255,0.05) 25px, transparent 25px, transparent 48px);
+      filter: blur(58px);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -14%;
+      right: 8%;
+      width: 720px;
+      height: 720px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 40%),
+                  linear-gradient(90deg, transparent 0, transparent 72%, rgba(255,255,255,0.08) 72%, rgba(255,255,255,0.08) 73%, transparent 73%);
+      filter: blur(48px);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .wrapper {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 40px 0 120px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Rubik Mono One', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .logo span {
+      width: 12px;
+      height: 12px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(170, 170, 170, 0.8));
+      border-radius: 50%;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.18);
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 460px;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text {
+      max-width: 640px;
+      opacity: 0;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.2s;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: fadeInLeft 0.9s ease forwards;
+      animation-delay: 0.15s;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(170, 170, 170, 0.8));
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(3rem, 5vw, 4.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin-bottom: 22px;
+    }
+
+    .highlight {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0 8px;
+      border-radius: 14px;
+    }
+
+    .subline {
+      max-width: 540px;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .button.primary {
+      color: #050505;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 24px 60px rgba(255, 255, 255, 0.12);
+    }
+
+    .button.secondary {
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .button:hover::after {
+      opacity: 1;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 28px;
+      padding: 28px;
+      border-radius: 32px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      min-height: 460px;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      animation: popIn 0.9s ease forwards;
+      animation-delay: 0.35s;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+                        linear-gradient(45deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .hero-card .cross-deco {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      top: 12%;
+      left: 14%;
+      opacity: 0.85;
+    }
+
+    .hero-card .cross-deco::before,
+    .hero-card .cross-deco::after {
+      content: '';
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 20px;
+      height: 3px;
+      background: rgba(255,255,255,0.8);
+      transform: translate(-50%, -50%);
+    }
+
+    .hero-card .cross-deco::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 28px;
+      object-fit: cover;
+      transform: translateY(0);
+      animation: float 8s ease-in-out infinite, imageGlow 10s ease-in-out infinite;
+      filter: grayscale(100%) contrast(1.2) brightness(0.95);
+    }
+
+    .decor {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 60px rgba(125, 155, 255, 0.3);
+      filter: blur(0.4px);
+      animation: drift 12s linear infinite, pulseGlow 6s ease-in-out infinite;
+    }
+
+    .decor:nth-child(1) { top: 26%; left: 12%; animation-duration: 10s; }
+    .decor:nth-child(2) { bottom: 18%; right: 12%; animation-duration: 16s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-16px); }
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(14px, -18px) scale(1.05); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInLeft {
+      0% { opacity: 0; transform: translateX(-24px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.08); }
+    }
+
+    @keyframes floatSmall {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes driftCross {
+      0% { transform: translate(0,0) rotate(0deg); }
+      50% { transform: translate(0,-10px) rotate(2deg); }
+      100% { transform: translate(0,0) rotate(-2deg); }
+    }
+
+    @keyframes zoomPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    @keyframes imageGlow {
+      0%, 100% { filter: grayscale(100%) contrast(1.2) brightness(0.95); }
+      50% { filter: grayscale(100%) contrast(1.24) brightness(1.05); }
+    }
+
+    .section {
+      margin-top: 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 44px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(18px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      opacity: 0;
+      animation: fadeInUp 0.9s ease forwards;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 0;
+      transform: rotate(45deg);
+      border-top: 2px solid rgba(255,255,255,0.7);
+      border-left: 2px solid rgba(255,255,255,0.7);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .video {
+      border-radius: 26px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.65);
+      border: 1px solid rgba(255,255,255,0.10);
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    .video::before {
+      content: '▶';
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      color: rgba(255,255,255,0.9);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .video img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      animation: zoomPulse 12s ease-in-out infinite;
+    }
+
+    .video-content {
+      padding: 18px 18px 22px;
+    }
+
+    .video-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .video-content p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .contact {
+      margin-top: 80px;
+      padding: 36px;
+      border-radius: 32px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeInUp 0.9s ease forwards;
+      animation-delay: 0.5s;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 540px;
+    }
+
+    .contact button {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 16px 28px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #0b0c17;
+      font-weight: 700;
+      box-shadow: 0 24px 60px rgba(255, 106, 219, 0.16);
+    }
+
+    .footer {
+      margin-top: 64px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      filter: blur(0.5px);
+      animation: twinkle 5s infinite ease-in-out, floatSmall 8s ease-in-out infinite;
+    }
+
+    .cross {
+      position: absolute;
+      width: 2px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.85);
+      opacity: 0.8;
+      animation: driftCross 9s linear infinite alternate;
+    }
+
+    .cross::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: 12px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.85);
+      transform: translateX(-50%);
+    }
+
+    .cross.small {
+      width: 2px;
+      height: 18px;
+    }
+
+    .cross.small::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: 8px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.85);
+      transform: translateX(-50%);
+    }
+
+    .star:nth-child(2n) { animation-duration: 4s; }
+    .star:nth-child(3n) { animation-duration: 7s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 0.28; transform: scale(0.8); }
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-card { min-height: 360px; }
+      .contact { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .wrapper { padding: 24px 0 80px; }
+      .hero { gap: 28px; }
+      .section { margin-top: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars">
+    <span class="star" style="top: 8%; left: 12%;"></span>
+    <span class="star" style="top: 24%; left: 76%;"></span>
+    <span class="star" style="top: 62%; left: 30%;"></span>
+    <span class="star" style="top: 48%; left: 88%;"></span>
+    <span class="star" style="top: 78%; left: 16%;"></span>
+    <span class="star" style="top: 16%; left: 44%;"></span>
+    <span class="star" style="top: 82%; left: 62%;"></span>
+    <span class="cross" style="top: 20%; left: 24%;"></span>
+    <span class="cross small" style="top: 40%; left: 72%;"></span>
+    <span class="cross" style="top: 70%; left: 50%;"></span>
+  </div>
+
+  <div class="wrapper">
+    <header>
+      <div class="logo"><span></span>Nicole Vlog</div>
+      <nav>
+        <a href="#about">Обо мне</a>
+        <a href="#videos">Фото</a>
+        <a href="#schedule">Раскладка</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <div class="eyebrow">Неформал vibes</div>
+        <h1>Здесь мой <span class="highlight">влог</span>, где всё по‑простому и без лишних приколов</h1>
+        <p class="subline">Я постю свой день, гулянки, и истории без фильтров. Если хочешь посмотреть на моюжизнь с кайфовыми кадрами — ты точно там.</p>
+        <div class="buttons">
+          <a class="button primary" href="#videos">Глянуть фотки</a>
+          <a class="button secondary" href="#contact">Следить за мной</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="decor"></div>
+        <div class="decor"></div>
+        <span class="cross-deco"></span>
+        <span class="cross-deco" style="top: 70%; left: 18%; width: 14px; height: 14px; opacity: 0.6;"></span>
+        <img src="4.jpg" alt="Anime vlog portrait" />
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-title"><span></span><h2>Кто я</h2></div>
+      <div class="cards">
+        <article class="card">
+          <h3>Фото</h3>
+          <p>Здесь живые выходы, ночные катки, штуки из реала и всякие приколы.</p>
+        </article>
+        <article class="card">
+          <h3>Это не для лайков</h3>
+          <p>Это про то, как я живу каждый день, тусуюсь с друзьями и делаю то, что кайфово. Без пафоса, без фильтров.</p>
+        </article>
+        <article class="card">
+          <h3>Чёрно‑белая эстетика</h3>
+          <p>Монохром, контраст, графика и немного дерзости — мой визуал всегда в стиле.</p>
+        </article>
+      </div>
+      
+    </section>
+
+    <section id="videos" class="section">
+      <div class="section-title"><span></span><h2>Свежие фото</h2></div>
+      <div class="video-grid">
+        <article class="video">
+          <img src="1.jpg" alt="Cozy anime room" />
+          <div class="video-content">
+            <h3>Как я провожу свой день</h3>
+            <p>Реальный день, музыка, кофе и гулянки ,рассказываю без фильтров.</p>
+          </div>
+        </article>
+        <article class="video">
+          <img src="5.jpg" alt="Walking in the city" />
+          <div class="video-content">
+            <h3>Обзоры еды</h3>
+            <p>Посиделки в кафешках с любимым^^.</p>
+          </div>
+        </article>
+        <article class="video">
+          <img src="3.jpg" alt="Cute cafe" />
+          <div class="video-content">
+            <h3>Фотки и дни</h3>
+            <p>Гуляем и обсуждаем разные темы.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="schedule" class="section">
+      <div class="section-title"><span></span><h2>Раскладка</h2></div>
+      <div class="cards">
+        <article class="card">
+          <h3>Чёрно‑белая</h3>
+          <p>Чёрно‑белая эстетика моей жизни.</p>
+        </article>
+        <article class="card">
+          <h3>Жизнь</h3>
+          <p>Откровения — рассказываю как на самом деле.</p>
+        </article>
+        <article class="card">
+          <h3>Влог</h3>
+          <p>Забег по городу, кафе и друзьям. Реальные выносы без глянца.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="contact-info">
+        <div class="section-title"><span></span><h2>Связь со мной</h2></div>
+        <p>Есть идея для ролика? Хочешь коллаб? Или просто хочешь сказать «привет» — я тебя услышу.</p>
+      </div>
+      <a href="https://t.me/Kitten_2900">
+  <button>Чекни меня</button>
+</a>
+    </section>
+
+    <footer class="footer">© 2026 Nicole Vlog — неформально, честно и чёрно‑бело</footer>
+  </div>
+</body>
+</html>
